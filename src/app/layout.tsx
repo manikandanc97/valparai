@@ -53,6 +53,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: {
+    google: "ahjGEWSk0cntBKejJjjH5-zHDn_LQPu8Q_0t1A5QDZc",
+  },
   icons: {
     icon: [
       { url: "/icon.png", sizes: "32x32", type: "image/png" },
