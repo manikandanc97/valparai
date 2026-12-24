@@ -7,9 +7,11 @@ interface RevealTextProps {
   className?: string;
   delay?: number;
   once?: boolean;
+  as?: "div" | "h1" | "h2" | "h3";
 }
 
-export default function RevealText({ text, className, delay = 0, once = true }: RevealTextProps) {
+export default function RevealText({ text, className, delay = 0, once = true, as = "div" }: RevealTextProps) {
+  const MotionTag = motion[as];
   const words = text.split(" ");
 
   const container: Variants = {
@@ -42,7 +44,7 @@ export default function RevealText({ text, className, delay = 0, once = true }: 
   };
 
   return (
-    <motion.div
+    <MotionTag
       style={{ position: "relative", overflow: "hidden", display: "flex", flexWrap: "wrap" }}
       variants={container}
       initial="hidden"
@@ -59,6 +61,6 @@ export default function RevealText({ text, className, delay = 0, once = true }: 
           {word}
         </motion.span>
       ))}
-    </motion.div>
+    </MotionTag>
   );
 }

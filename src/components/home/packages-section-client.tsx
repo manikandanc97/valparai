@@ -9,6 +9,7 @@ import { TourPackage } from "@/lib/tour-data";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { bookPackage } from "@/lib/booking";
 
 const ItineraryModal = dynamic(() => import("@/components/ItineraryModal"), {
   ssr: false,
@@ -23,10 +24,9 @@ export default function PackagesSectionClient({ packages }: { packages: TourPack
     setIsModalOpen(true);
   };
 
-  const handleBook = () => {
+  const handleBook = (packageId: string) => {
     setIsModalOpen(false);
-    const contactSection = document.getElementById("contact-section");
-    contactSection?.scrollIntoView({ behavior: "smooth" });
+    bookPackage(packageId);
   };
 
   return (

@@ -45,7 +45,7 @@ const experiences = [
   },
   {
     title: "Wild Encounters",
-    description: "Spot elephants, gaur & rare wildlife in their natural home.",
+    description: "A chance to spot elephants, gaur & other wildlife in their natural home.",
     icon: PawPrint,
     color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     image:

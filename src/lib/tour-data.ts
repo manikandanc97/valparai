@@ -103,7 +103,7 @@ export const tourPackages: TourPackage[] = [
     title: "Ultimate 3 Days Valparai & Athirapalli Experience",
     subtitle: "Tea estates • Wildlife • Majestic waterfalls",
     duration: "3 Days / 2 Nights",
-    priceText: "₹4,500/person",
+    priceText: "₹4,000/person",
     badge: "Most Booked",
     featured: true,
     image: "",
@@ -112,7 +112,7 @@ export const tourPackages: TourPackage[] = [
       "2 Nights Stay",
       "Private Vehicle for Entire Trip",
       "Pick-up & Drop (Pollachi)",
-      "Driver Beta, Toll & Parking",
+      "Driver bata, Toll & Parking",
     ],
     exclusions: [
       "Food (Breakfast, Lunch, Dinner)",
@@ -214,14 +214,14 @@ export const tourPackages: TourPackage[] = [
     title: "2 Days Valparai & Athirapalli Waterfall Escape",
     subtitle: "Hills + Falls in one unforgettable trip",
     duration: "2 Days / 1 Night",
-    priceText: "₹3,500/person",
+    priceText: "₹3,000/person",
     image: "",
     inclusions: [
       "2 Days Sightseeing",
       "1 Night Stay",
       "Private Vehicle for Entire Trip",
       "Pick-up & Drop (Pollachi)",
-      "Driver Beta, Toll & Parking",
+      "Driver bata, Toll & Parking",
     ],
     exclusions: [
       "Food (Breakfast, Lunch, Dinner)",
@@ -271,7 +271,7 @@ export const tourPackages: TourPackage[] = [
       "1 Day Full Sightseeing",
       "Private Vehicle",
       "Pick-up & Drop (Pollachi)",
-      "Driver Beta, Toll & Parking",
+      "Driver bata, Toll & Parking",
     ],
     exclusions: [
       "Food (Breakfast, Lunch, Dinner)",

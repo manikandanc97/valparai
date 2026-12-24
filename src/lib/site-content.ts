@@ -44,19 +44,19 @@ export const brand = {
     "https://wa.me/917904199605?text=Hello%20Valparai%20Wanderer%20Tours%2C%20I%20would%20like%20to%20book%20a%20tour%20package.",
   email: "valparaiwanderer@gmail.com",
   emailHref: "mailto:valparaiwanderer@gmail.com",
-  address: "Valparai, Coimbatore District, Tamil Nadu",
+  address: "Pollachi pickup point · Local Valparai team, Tamil Nadu",
   socials: [
     {
       name: "Instagram",
-      href: "https://www.instagram.com/valparai_wanderer1?igsh=OXZkb3d1MnlwbTN5&utm_source=qr",
+      href: "https://www.instagram.com/valparai_wanderer1",
     },
     {
       name: "Facebook",
-      href: "https://www.facebook.com/share/1Ct6crP7vG/?mibextid=wwXIfr",
+      href: "https://www.facebook.com/share/1Ct6crP7vG/",
     },
     {
       name: "YouTube",
-      href: "https://youtube.com/@valparai_wanderer1?si=gWd7VHn9CTEjeW7o",
+      href: "https://youtube.com/@valparai_wanderer1",
     },
   ],
 };
@@ -70,11 +70,13 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Verifiable figures only: Instagram count checked Dec 2026; price and
+// pickup from the published packages; hours as stated on the contact page.
 export const stats: StatItem[] = [
-  { label: "Happy Travelers", value: "500+" },
-  { label: "Guided Routes", value: "12+" },
-  { label: "Avg Rating", value: "4.9/5" },
-  { label: "Support", value: "24/7" },
+  { label: "Instagram community @valparai_wanderer1", value: "232K+" },
+  { label: "Packages from, per person", value: "₹1,500" },
+  { label: "Pickup point", value: "Pollachi" },
+  { label: "WhatsApp support", value: "8 AM–8 PM" },
 ];
 
 export const features: FeatureItem[] = [
@@ -98,7 +100,7 @@ export const features: FeatureItem[] = [
   },
   {
     title: "Trusted by Travelers",
-    description: "Hundreds of happy guests & repeat visitors.",
+    description: "Follow our guest trips and reels on Instagram @valparai_wanderer1.",
     icon: ShieldCheck,
     image: "https://res.cloudinary.com/dvtpfyaf6/image/upload/v1777967167/valparai/features/trusted.jpg",
   },

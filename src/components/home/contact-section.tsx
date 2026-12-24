@@ -123,15 +123,15 @@ const contactCards = [
 
 const infoCards = [
   {
-    title: "Location",
-    value: "Pollachi, Coimbatore, Tamil Nadu",
+    title: "Pickup Point",
+    value: "Pollachi · local Valparai team",
     icon: MapPin,
     color:
       "text-slate-600 bg-slate-100/80 dark:bg-slate-500/10 dark:text-slate-400",
   },
   {
-    title: "Office Hours",
-    value: "08:00 AM - 08:00 PM",
+    title: "WhatsApp Support",
+    value: "8 AM – 8 PM, every day",
     icon: Clock,
     color:
       "text-rose-600 bg-rose-100/80 dark:bg-rose-500/10 dark:text-rose-400",
@@ -152,7 +152,13 @@ const infoCards = [
   },
 ];
 
-export default function HomeContactSection() {
+export default function HomeContactSection({
+  headingLevel = "h2",
+  title = "Ready to plan your next trip?",
+}: {
+  headingLevel?: "h1" | "h2";
+  title?: string;
+} = {}) {
   return (
     <section
       id="contact-section"
@@ -161,8 +167,9 @@ export default function HomeContactSection() {
       <div className="container-wide space-y-8 relative z-10">
         <SectionHeading
           eyebrow="Contact"
-          title="Ready to plan your next trip?"
-          description="Reach us directly or submit the form. We respond quickly on WhatsApp."
+          headingLevel={headingLevel}
+          title={title}
+          description="Reach us directly or send a booking request. We confirm availability and final price on WhatsApp."
         />
 
         <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">

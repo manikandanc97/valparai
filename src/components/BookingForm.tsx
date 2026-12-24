@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import {
   User,
   Phone,
@@ -8,8 +8,9 @@ import {
   Users as UsersIcon,
   Calendar as CalendarIcon,
   Send,
-  Loader2,
-  CheckCircle2,
+  MessageCircle,
+  ClipboardCheck,
+  MapPin,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,97 +36,184 @@ import {
   package3DayPricing,
   package2DayAthirapalliPricing,
 } from "@/lib/tour-data";
+import {
+  getBookedPackageServerSnapshot,
+  getBookedPackageSnapshot,
+  subscribeBookedPackage,
+} from "@/lib/booking";
+import { packageSlugById } from "@/lib/seo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import PillBadge from "@/components/shared/pill-badge";
 
+type Errors = Partial<
+  Record<"name" | "phone" | "package" | "adults" | "date", string>
+>;
+
+/** Resolve a package id, slug or title (from ?package= or a card) to a title. */
+function resolvePackageTitle(value: string | null): string | null {
+  if (!value) return null;
+  const pkg = tourPackages.find(
+    (p) =>
+      p.id === value || p.title === value || packageSlugById[p.id] === value,
+  );
+  return pkg?.title ?? null;
+}
+
+const steps = [
+  {
+    icon: MessageCircle,
+    title: "Send a WhatsApp enquiry",
+    text: "Fill this form — WhatsApp opens with your details ready.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "We confirm the details",
+    text: "Availability, final price and advance are confirmed on WhatsApp before booking.",
+  },
+  {
+    icon: MapPin,
+    title: "Pollachi pickup",
+    text: "Meet us at the agreed Pollachi pickup point and start your trip.",
+  },
+];
+
 const BookingForm = () => {
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     package: "",
-    adults: "0",
+    adults: "1",
     kids: "0",
     date: undefined as Date | undefined,
     message: "",
   });
 
-  // Exact pricing lookup
-  const { pricePerPerson, totalPeople, totalPrice, selectedPkg } = useMemo(() => {
-    const pkg = tourPackages.find((p) => p.title === formData.package);
-    const adultsCount = parseInt(formData.adults) || 0;
-    const kidsCount = parseInt(formData.kids) || 0;
-    const total = adultsCount + kidsCount;
+  // Pre-select the package chosen on a card / itinerary modal / shared
+  // link (?package=...). The user's own choice in the form wins.
+  const bookedPackage = useSyncExternalStore(
+    subscribeBookedPackage,
+    getBookedPackageSnapshot,
+    getBookedPackageServerSnapshot,
+  );
+  const effectivePackage =
+    formData.package || resolvePackageTitle(bookedPackage) || "";
 
-    const pricingMap =
-      pkg?.id === "package-2day-budget"
-        ? budgetPricing
-        : pkg?.id === "package-3day"
-          ? package3DayPricing
-          : pkg?.id === "package-2day-athirapalli"
-            ? package2DayAthirapalliPricing
-            : null;
+  const update = (patch: Partial<typeof formData>) => {
+    setFormData((prev) => ({ ...prev, ...patch }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      (Object.keys(patch) as (keyof Errors)[]).forEach((key) => {
+        delete next[key];
+      });
+      return next;
+    });
+  };
 
-    let perPerson = 0;
-    if (pkg && pricingMap) {
-      perPerson =
-        pricingMap[total] ??
-        pricingMap[
-          Object.keys(pricingMap)
-            .map(Number)
-            .sort((a, b) => a - b)
-            .at(-1)!
-        ] ??
-        0;
-    } else if (pkg) {
-      perPerson =
-        parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 0;
+  // Price lookup. Per-person price depends on total group size, but child
+  // pricing is not published, so the estimate covers adults only and says
+  // children are confirmed on WhatsApp instead of charging them full price.
+  const { pricePerPerson, adultsCount, kidsCount, totalPeople, estimate, selectedPkg } =
+    useMemo(() => {
+      const pkg = tourPackages.find((p) => p.title === effectivePackage);
+      const adults = Math.max(parseInt(formData.adults) || 0, 0);
+      const kids = Math.max(parseInt(formData.kids) || 0, 0);
+      const total = adults + kids;
+
+      const pricingMap =
+        pkg?.id === "package-2day-budget"
+          ? budgetPricing
+          : pkg?.id === "package-3day"
+            ? package3DayPricing
+            : pkg?.id === "package-2day-athirapalli"
+              ? package2DayAthirapalliPricing
+              : null;
+
+      let perPerson = 0;
+      if (pkg && pricingMap) {
+        perPerson =
+          pricingMap[total] ??
+          pricingMap[
+            Object.keys(pricingMap)
+              .map(Number)
+              .sort((a, b) => a - b)
+              .at(-1)!
+          ] ??
+          0;
+      } else if (pkg) {
+        perPerson = parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 0;
+      }
+
+      return {
+        pricePerPerson: perPerson,
+        adultsCount: adults,
+        kidsCount: kids,
+        totalPeople: total,
+        estimate: perPerson * adults,
+        selectedPkg: pkg,
+      };
+    }, [effectivePackage, formData.adults, formData.kids]);
+
+  const validate = (): boolean => {
+    const next: Errors = {};
+    if (!formData.name.trim()) next.name = "Please enter your name.";
+    const phoneDigits = formData.phone.replace(/[^\d]/g, "");
+    if (!formData.phone.trim()) {
+      next.phone = "Please enter your phone number.";
+    } else if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      next.phone = "Please enter a valid phone number with country code.";
     }
+    if (!effectivePackage) next.package = "Please choose a package.";
+    if (adultsCount < 1) next.adults = "At least 1 adult is required.";
+    if (!formData.date) next.date = "Please choose your travel date.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
 
-    return {
-      pricePerPerson: perPerson,
-      totalPeople: total,
-      totalPrice: perPerson * total,
-      selectedPkg: pkg,
-    };
-  }, [formData.package, formData.adults, formData.kids]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    if (!validate()) return;
 
-    // Create WhatsApp message
-    const dateStr = formData.date ? format(formData.date, "PPP") : "Flexible";
+    const dateStr = formData.date ? format(formData.date, "PPP") : "";
+    const estimateLines =
+      selectedPkg && pricePerPerson > 0
+        ? [
+            `*Estimated price:* ₹${estimate.toLocaleString("en-IN")} ` +
+              `(₹${pricePerPerson.toLocaleString("en-IN")} per person for a group of ${totalPeople}, ` +
+              `${adultsCount} adult${adultsCount === 1 ? "" : "s"} included` +
+              (kidsCount > 0
+                ? `; ${kidsCount} child${kidsCount === 1 ? "" : "ren"} to be confirmed`
+                : "") +
+              `)`,
+          ]
+        : [`*Estimated price:* To be confirmed on WhatsApp`];
+
     const whatsappMessage = encodeURIComponent(
-      `*New Booking Request - Valparai Wanderer*\n\n` +
-        `*Name:* ${formData.name}\n` +
-        `*Phone:* ${formData.phone}\n` +
-        `*Package:* ${formData.package}\n` +
-        `*Adults:* ${formData.adults || "0"}\n` +
-        `*Kids:* ${formData.kids || "0"}\n` +
-        `*Date:* ${dateStr}\n` +
-        `*Message:* ${formData.message || "None"}`,
+      [
+        `*New Booking Request - Valparai Wanderer*`,
+        ``,
+        `*Name:* ${formData.name.trim()}`,
+        `*Phone:* ${formData.phone.trim()}`,
+        `*Package:* ${effectivePackage}`,
+        `*Adults:* ${adultsCount}`,
+        `*Kids:* ${kidsCount}`,
+        `*Date:* ${dateStr}`,
+        ...estimateLines,
+        `*Message:* ${formData.message.trim() || "None"}`,
+      ].join("\n"),
     );
 
-    // Send to WhatsApp
     window.open(`https://wa.me/917904199605?text=${whatsappMessage}`, "_blank");
-
-    setTimeout(() => {
-      setLoading(false);
-      setSuccess(true);
-      setFormData({
-        name: "",
-        phone: "",
-        package: "",
-        adults: "1",
-        kids: "0",
-        date: undefined,
-        message: "",
-      });
-      setTimeout(() => setSuccess(false), 3000);
-    }, 1000);
   };
+
+  const errorText = (key: keyof Errors) =>
+    errors[key] ? (
+      <p id={`booking-${key}-error`} role="alert" className="text-xs font-medium text-red-600">
+        {errors[key]}
+      </p>
+    ) : null;
+
+  const labelClass = "text-muted-foreground font-medium";
 
   return (
     <Card
@@ -140,61 +228,95 @@ const BookingForm = () => {
           Book your trip
         </CardTitle>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-          Submit your details and our team will confirm on WhatsApp.
+          Send a booking request on WhatsApp and our local team will confirm
+          availability, final price and advance before your booking is fixed.
         </p>
       </CardHeader>
       <CardContent className="px-8 py-6">
-        <form onSubmit={handleSubmit} className="grid gap-4">
+        {/* How booking works */}
+        <ol className="mb-6 grid gap-3 sm:grid-cols-3">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="rounded-2xl border border-border/60 bg-muted/20 p-3.5"
+            >
+              <div className="flex items-center gap-2">
+                <step.icon className="h-4 w-4 text-primary" />
+                <p className="text-xs font-bold text-foreground">
+                  {i + 1}. {step.title}
+                </p>
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+                {step.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <form onSubmit={handleSubmit} noValidate className="grid gap-4">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2 text-sm flex flex-col">
-              <span className="text-muted-foreground font-medium">
+              <label htmlFor="booking-name" className={labelClass}>
                 Full Name <span className="text-red-500 ml-0.5">*</span>
-              </span>
+              </label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
+                  id="booking-name"
+                  name="name"
+                  autoComplete="name"
                   required
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "booking-name-error" : undefined}
                   placeholder="Your Name"
                   className="h-10 rounded-md pl-9"
                   value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
+                  onChange={(e) => update({ name: e.target.value })}
                 />
               </div>
+              {errorText("name")}
             </div>
             <div className="space-y-2 text-sm flex flex-col">
-              <span className="text-muted-foreground font-medium">
+              <label htmlFor="booking-phone" className={labelClass}>
                 Phone Number <span className="text-red-500 ml-0.5">*</span>
-              </span>
+              </label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
+                  id="booking-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   required
+                  aria-invalid={!!errors.phone}
+                  aria-describedby={errors.phone ? "booking-phone-error" : undefined}
                   placeholder="+91 Phone"
                   className="h-10 rounded-md pl-9"
                   value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
+                  onChange={(e) => update({ phone: e.target.value })}
                 />
               </div>
+              {errorText("phone")}
             </div>
           </div>
 
           <div className="space-y-2 text-sm flex flex-col">
-            <span className="text-muted-foreground font-medium">
+            <label htmlFor="booking-package" className={labelClass}>
               Package <span className="text-red-500 ml-0.5">*</span>
-            </span>
+            </label>
             <div className="relative">
               <Map className="absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Select
-                value={formData.package}
-                onValueChange={(val) =>
-                  setFormData({ ...formData, package: val || "" })
-                }
+                value={effectivePackage}
+                onValueChange={(val) => update({ package: val || "" })}
               >
-                <SelectTrigger className="h-10 w-full rounded-md pl-9">
+                <SelectTrigger
+                  id="booking-package"
+                  aria-invalid={!!errors.package}
+                  aria-describedby={errors.package ? "booking-package-error" : undefined}
+                  className="h-10 w-full rounded-md pl-9"
+                >
                   <SelectValue placeholder="Choose package" />
                 </SelectTrigger>
                 <SelectContent>
@@ -203,57 +325,62 @@ const BookingForm = () => {
                       {pkg.title}
                     </SelectItem>
                   ))}
-                  <SelectItem value="Custom Tour">
-                    Custom Tailored Tour
-                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
+            {errorText("package")}
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2 text-sm flex flex-col">
-              <span className="text-muted-foreground font-medium">
+              <label htmlFor="booking-adults" className={labelClass}>
                 Adults <span className="text-red-500 ml-0.5">*</span>
-              </span>
+              </label>
               <div className="relative">
                 <UsersIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
+                  id="booking-adults"
+                  name="adults"
                   type="number"
                   min="1"
+                  required
+                  aria-invalid={!!errors.adults}
+                  aria-describedby={errors.adults ? "booking-adults-error" : undefined}
                   placeholder="Adults"
                   className="h-10 rounded-md pl-9"
                   value={formData.adults}
-                  onChange={(e) =>
-                    setFormData({ ...formData, adults: e.target.value })
-                  }
+                  onChange={(e) => update({ adults: e.target.value })}
                 />
               </div>
+              {errorText("adults")}
             </div>
             <div className="space-y-2 text-sm flex flex-col">
-              <span className="text-muted-foreground font-medium">
-                Kids <span className="text-red-500 ml-0.5">*</span>
-              </span>
+              <label htmlFor="booking-kids" className={labelClass}>
+                Kids
+              </label>
               <div className="relative">
                 <UsersIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
+                  id="booking-kids"
+                  name="kids"
                   type="number"
                   min="0"
                   placeholder="Kids"
                   className="h-10 rounded-md pl-9"
                   value={formData.kids}
-                  onChange={(e) =>
-                    setFormData({ ...formData, kids: e.target.value })
-                  }
+                  onChange={(e) => update({ kids: e.target.value })}
                 />
               </div>
             </div>
             <div className="space-y-2 text-sm flex flex-col">
-              <span className="text-muted-foreground font-medium">
+              <label htmlFor="booking-date" className={labelClass}>
                 Travel Date <span className="text-red-500 ml-0.5">*</span>
-              </span>
+              </label>
               <Popover>
                 <PopoverTrigger
+                  id="booking-date"
+                  aria-invalid={!!errors.date}
+                  aria-describedby={errors.date ? "booking-date-error" : undefined}
                   className={cn(
                     "flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 pl-9 relative text-left font-normal",
                     !formData.date && "text-muted-foreground",
@@ -270,7 +397,7 @@ const BookingForm = () => {
                   <Calendar
                     mode="single"
                     selected={formData.date}
-                    onSelect={(date) => setFormData({ ...formData, date })}
+                    onSelect={(date) => update({ date })}
                     disabled={(date) => {
                       const today = new Date();
                       today.setHours(0, 0, 0, 0);
@@ -280,66 +407,74 @@ const BookingForm = () => {
                   />
                 </PopoverContent>
               </Popover>
+              {errorText("date")}
             </div>
           </div>
 
-          {selectedPkg && pricePerPerson > 0 && totalPeople > 0 && (
-            <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/5 p-4 transition-all duration-300">
-              <div className="flex items-center justify-between">
+          {selectedPkg && pricePerPerson > 0 && adultsCount > 0 && (
+            <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/5 p-4">
+              <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
                     Estimated Price
                   </p>
                   <p className="text-2xl font-black text-foreground">
-                    ₹{totalPrice.toLocaleString()}
+                    ₹{estimate.toLocaleString("en-IN")}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs font-medium text-muted-foreground">
-                    ₹{pricePerPerson.toLocaleString()} / person
+                    ₹{pricePerPerson.toLocaleString("en-IN")} per person for
+                    a group of {totalPeople}
                   </p>
                   <p className="text-xs font-medium text-muted-foreground">
-                    For {totalPeople} {totalPeople === 1 ? "Person" : "People"}
+                    For {adultsCount} adult{adultsCount === 1 ? "" : "s"}
+                    {kidsCount > 0
+                      ? ` · ${kidsCount} child${kidsCount === 1 ? "" : "ren"} priced on confirmation`
+                      : ""}
                   </p>
                 </div>
               </div>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                Estimate only — food, entry tickets and forest checkpost
+                charges are extra. Final price
+                {kidsCount > 0 ? ", including children's pricing," : ""} is
+                confirmed on WhatsApp before booking.
+              </p>
+            </div>
+          )}
+
+          {selectedPkg && pricePerPerson === 0 && (
+            <div className="rounded-2xl border border-border/60 bg-muted/20 p-4 text-sm text-muted-foreground">
+              This tour is priced after we plan your route — send the request
+              and we will confirm the price on WhatsApp.
             </div>
           )}
 
           <div className="space-y-2 text-sm flex flex-col">
-            <span className="text-muted-foreground font-medium">
+            <label htmlFor="booking-message" className={labelClass}>
               Special Requests
-            </span>
+            </label>
             <Textarea
+              id="booking-message"
+              name="message"
               placeholder="Anything else you'd like us to know?"
               rows={4}
               className="rounded-md"
               value={formData.message}
-              onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
-              }
+              onChange={(e) => update({ message: e.target.value })}
             />
           </div>
 
-          <Button
-            type="submit"
-            disabled={loading}
-            className="mt-2 h-11 rounded-xl"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Processing...
-              </>
-            ) : success ? (
-              <>
-                <CheckCircle2 className="h-4 w-4" /> Request Sent
-              </>
-            ) : (
-              <>
-                <Send className="h-4 w-4" /> Confirm Booking
-              </>
-            )}
+          <Button type="submit" className="mt-2 h-11 rounded-xl">
+            <Send className="h-4 w-4" /> Send booking request on WhatsApp
           </Button>
+          <p className="text-center text-xs leading-5 text-muted-foreground">
+            WhatsApp will open with your details filled in — press{" "}
+            <span className="font-semibold text-foreground">Send</span> there
+            to complete your request. Nothing is booked or charged until we
+            confirm with you on WhatsApp.
+          </p>
         </form>
       </CardContent>
     </Card>

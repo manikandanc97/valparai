@@ -59,7 +59,8 @@ export default function BlogsPage() {
         <div className="flex flex-col items-center text-center">
           <SectionHeading
             eyebrow="Our Journal"
-            title="Stories from the Mountains"
+            headingLevel="h1"
+            title="Valparai Travel Guide"
             description="Discover travel tips, local insights, and breathtaking experiences in and around Valparai."
             center
           />

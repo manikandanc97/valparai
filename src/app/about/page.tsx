@@ -1,9 +1,18 @@
 import SectionHeading from "@/components/shared/section-heading";
+import Link from "next/link";
 import { brand } from "@/lib/site-content";
 import { User } from "lucide-react";
 import FeaturesSection from "@/components/shared/features-section";
 import Image from "next/image";
 import { getProfileImage } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About Valparai Wanderer Tours | Local Valparai Tour Experts",
+  description:
+    "Meet Johnson and the Valparai Wanderer Tours team — local guides planning safe, unhurried Valparai and Athirapalli trips for families, couples and groups.",
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const profileImageUrl = await getProfileImage();
@@ -15,7 +24,8 @@ export default async function AboutPage() {
         <div className="container-wide relative space-y-12">
           <SectionHeading
             eyebrow="About Us"
-            title="Designed for Authentic Valparai Experiences"
+            headingLevel="h1"
+            title="About Valparai Wanderer Tours"
             description={`${brand.name} creates polished local trips with trusted support, transparent pricing, and flexible planning for families, couples, and groups.`}
           />
 
@@ -61,20 +71,36 @@ export default async function AboutPage() {
                     — Johnson, Founder & CEO
                   </p>
                 </div>
-                <div className="mt-8 flex items-center gap-4">
-                  <a href="https://www.instagram.com/valparai_wanderer1?igsh=OXZkb3d1MnlwbTN5&utm_source=qr" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#E1306C] hover:text-white hover:shadow-md" aria-label="Instagram">
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={brand.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-11 items-center rounded-xl bg-[#25d366] px-5 text-sm font-semibold text-white transition-all hover:brightness-95"
+                  >
+                    Book on WhatsApp
+                  </a>
+                  <Link
+                    href="/packages"
+                    className="inline-flex h-11 items-center rounded-xl border border-border bg-background px-5 text-sm font-semibold text-foreground transition-all hover:bg-muted/50"
+                  >
+                    View tour packages
+                  </Link>
+                </div>
+                <div className="mt-6 flex items-center gap-4">
+                  <a href="https://www.instagram.com/valparai_wanderer1" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#E1306C] hover:text-white hover:shadow-md" aria-label="Instagram">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                     </svg>
                   </a>
-                  <a href="https://www.facebook.com/share/1Ct6crP7vG/?mibextid=wwXIfr" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-md" aria-label="Facebook">
+                  <a href="https://www.facebook.com/share/1Ct6crP7vG/" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-md" aria-label="Facebook">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                     </svg>
                   </a>
-                  <a href="https://youtube.com/@valparai_wanderer1?si=gWd7VHn9CTEjeW7o" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#FF0000] hover:text-white hover:shadow-md" aria-label="YouTube">
+                  <a href="https://youtube.com/@valparai_wanderer1" target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all hover:scale-110 hover:bg-[#FF0000] hover:text-white hover:shadow-md" aria-label="YouTube">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z" />
                       <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />

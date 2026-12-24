@@ -61,7 +61,7 @@ const Hero = ({ images = [] }: HeroProps) => {
               {images.length > 0 && (
                 <Image
                   src={images[currentIdx]}
-                  alt="Valparai Landscape"
+                  alt="Valparai tea estates and misty Western Ghats hills"
                   fill
                   priority={currentIdx === 0}
                   loading={currentIdx === 0 ? "eager" : "lazy"}
@@ -91,7 +91,8 @@ const Hero = ({ images = [] }: HeroProps) => {
           </motion.p>
 
           <RevealText
-            text="Discover Valparai like never before"
+            as="h1"
+            text="Valparai Tour Packages with Local Guides"
             className="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl"
             delay={0.6}
           />
@@ -100,8 +101,14 @@ const Hero = ({ images = [] }: HeroProps) => {
             variants={fadeInUp}
             className="text-sm leading-6 text-white/85 sm:text-lg"
           >
-            From misty roads to hidden waterfalls, experience Valparai with
-            locals who know it best.
+            Discover Valparai like never before — from misty roads to hidden
+            waterfalls, experience Valparai with locals who know it best.
+          </motion.p>
+          <motion.p
+            variants={fadeInUp}
+            className="inline-flex w-fit rounded-full border border-white/25 bg-black/25 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur sm:text-sm"
+          >
+            1–3 day private Valparai packages from ₹1,500/person · Pollachi pickup
           </motion.p>
           <motion.div
             variants={fadeInUp}

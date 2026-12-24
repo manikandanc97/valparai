@@ -20,6 +20,7 @@ import {
   ArrowRight,
   Bed,
   Camera,
+  MapPin,
 } from "lucide-react";
 import {
   budgetPricing,
@@ -36,6 +37,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
+import Link from "next/link";
+import { packagePath } from "@/lib/seo";
 import { fadeInUp } from "@/lib/animations";
 
 interface PackageCardProps {
@@ -60,10 +63,28 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
         : null;
 
   // Extract base price from priceText (e.g. "₹3,500/person" -> 3500)
-  const basePrice = parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 4500;
+  const basePrice = parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 0;
   const currentPrice = pricingMap
     ? (pricingMap[parseInt(members)] ?? basePrice)
     : basePrice;
+  const isCustomPkg = pkg.id === "package-custom";
+  const detailHref = packagePath(pkg.id);
+  const inclusions = pkg.inclusions ?? [];
+  const hasStay = inclusions.some((item) => /night stay/i.test(item));
+  const features = [
+    { icon: MapPinned, label: "Local Expert Guide", color: "text-emerald-500" },
+    {
+      icon: Car,
+      label: isCustomPkg ? "Choice of Private Vehicle" : "Private Vehicle",
+      color: "text-violet-500",
+    },
+    { icon: Camera, label: "Photo Spots Covered", color: "text-amber-500" },
+    hasStay
+      ? { icon: Bed, label: "Comfortable Stay", color: "text-blue-500" }
+      : isCustomPkg
+        ? { icon: Bed, label: "Optional Stay Booking", color: "text-blue-500" }
+        : { icon: MapPin, label: "Pollachi Pickup & Drop", color: "text-blue-500" },
+  ];
 
   return (
     <motion.div
@@ -85,13 +106,18 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
         <div className="relative h-60 overflow-hidden">
           <Image
             src={pkg.image}
-            alt={pkg.title}
+            alt={`${pkg.title} – Valparai tour package`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
             quality={75}
           />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black/70 to-transparent" />
+          <Link
+            href={detailHref}
+            aria-label={`View details of ${pkg.title}`}
+            className="absolute inset-0 z-10"
+          />
 
           <div className="absolute left-3 top-3 z-20 flex gap-2 sm:left-4 sm:top-4">
             <PillBadge color="blue" className="shadow-sm backdrop-blur-md">
@@ -111,7 +137,9 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
 
         <CardHeader className="space-y-2 px-6 pb-0 pt-6">
           <CardTitle className="text-[1.45rem] font-bold leading-tight tracking-tight text-foreground text-balance">
-            {pkg.title}
+            <Link href={detailHref} className="transition-colors hover:text-primary">
+              {pkg.title}
+            </Link>
           </CardTitle>
           <p className="line-clamp-2 text-sm font-medium text-muted-foreground">
             {pkg.subtitle}
@@ -120,23 +148,30 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
 
         <CardContent className="flex flex-1 flex-col px-6 pb-5 pt-4">
           <div className="grid grid-cols-2 gap-x-2 gap-y-2.5">
-            <div className="flex items-center text-[12px] font-medium text-muted-foreground">
-              <MapPinned className="mr-2 h-4 w-4 text-emerald-500" />
-              Local Expert Guide
-            </div>
-            <div className="flex items-center text-[12px] font-medium text-muted-foreground">
-              <Car className="mr-2 h-4 w-4 text-violet-500" />
-              Private Vehicle
-            </div>
-            <div className="flex items-center text-[12px] font-medium text-muted-foreground">
-              <Camera className="mr-2 h-4 w-4 text-amber-500" />
-              Photo Spots Covered
-            </div>
-            <div className="flex items-center text-[12px] font-medium text-muted-foreground">
-              <Bed className="mr-2 h-4 w-4 text-blue-500" />
-              Comfortable Stay
-            </div>
+            {features.map((feature) => (
+              <div
+                key={feature.label}
+                className="flex items-center text-[12px] font-medium text-muted-foreground"
+              >
+                <feature.icon className={`mr-2 h-4 w-4 shrink-0 ${feature.color}`} />
+                {feature.label}
+              </div>
+            ))}
           </div>
+          {inclusions.length > 0 && (
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              <span className="font-semibold text-foreground">Includes:</span>{" "}
+              {inclusions.join(", ")}. Food, entry tickets and checkpost
+              charges are extra unless confirmed otherwise on WhatsApp.
+            </p>
+          )}
+          <Link
+            href={detailHref}
+            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            View package details
+            <ArrowRight className="h-4 w-4" />
+          </Link>
           <div
             className={cn(
               "relative mt-5 flex h-[108px] flex-col justify-between overflow-hidden rounded-2xl border px-5 py-4 transition-all duration-300",
@@ -165,9 +200,9 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
                   )}
                 >
                   {isDynamicPricing
-                    ? "Group Size"
-                    : pkg.featured
-                      ? "Recommended"
+                    ? "Price for group size"
+                    : isCustomPkg
+                      ? "Custom Quote"
                       : "Starting from"}
                 </p>
               </div>
@@ -177,7 +212,7 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
                   value={members}
                   onValueChange={(val) => setMembers(val || "4")}
                 >
-                  <SelectTrigger className="h-7 w-auto min-w-[108px] rounded-xl border-[#D4AF37]/40 bg-white/70 px-2.5 py-0 text-xs font-bold text-[#1A3021] shadow-none backdrop-blur-md transition-all hover:bg-white focus:ring-1 focus:ring-[#D4AF37]/60 dark:border-[#D4AF37]/30 dark:bg-black/40 dark:text-white dark:hover:bg-black/60">
+                  <SelectTrigger aria-label={`Group size for ${pkg.title} price`} className="h-7 w-auto min-w-[108px] rounded-xl border-[#D4AF37]/40 bg-white/70 px-2.5 py-0 text-xs font-bold text-[#1A3021] shadow-none backdrop-blur-md transition-all hover:bg-white focus:ring-1 focus:ring-[#D4AF37]/60 dark:border-[#D4AF37]/30 dark:bg-black/40 dark:text-white dark:hover:bg-black/60">
                     <SelectValue placeholder="Members" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl border-[#D4AF37]/20 bg-background/95 shadow-xl backdrop-blur-xl">
@@ -199,19 +234,28 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
             </div>
 
             <div className="relative z-10 flex items-baseline gap-1.5">
-              <p
-                className={cn(
-                  "text-3xl font-black tracking-tight sm:text-4xl",
-                  isDynamicPricing
-                    ? "text-[#1A3021] dark:text-white"
-                    : "text-foreground",
-                )}
-              >
-                ₹{currentPrice.toLocaleString()}
-              </p>
-              <span className="text-xs font-semibold tracking-normal text-muted-foreground/80 sm:text-sm">
-                /person
-              </span>
+              {isCustomPkg ? (
+                <p className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
+                  Contact for pricing
+                </p>
+              ) : (
+                <>
+                  <p
+                    className={cn(
+                      "text-3xl font-black tracking-tight sm:text-4xl",
+                      isDynamicPricing
+                        ? "text-[#1A3021] dark:text-white"
+                        : "text-foreground",
+                    )}
+                  >
+                    ₹{currentPrice.toLocaleString("en-IN")}
+                  </p>
+                  <span className="text-xs font-semibold tracking-normal text-muted-foreground/80 sm:text-sm">
+                    per person
+                    {isDynamicPricing ? ` for a group of ${members}` : ""}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </CardContent>
@@ -226,7 +270,7 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
             Itinerary
           </Button>
           <Button
-            onClick={() => onBook(pkg.title)}
+            onClick={() => onBook(pkg.id)}
             className="group h-12 rounded-xl bg-linear-to-r from-primary to-primary/85 font-semibold text-primary-foreground hover:from-primary/95 hover:to-primary"
           >
             Book Tour

@@ -1,10 +1,18 @@
 import HomeContactSection from "@/components/home/contact-section";
 import { MapPin } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact Valparai Wanderer Tours | Book on WhatsApp",
+  description:
+    "Plan your Valparai trip with a local expert. Call or WhatsApp +91 79041 99605, email valparaiwanderer@gmail.com. WhatsApp support 8 AM–8 PM, Pollachi pickup.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background">
-      <HomeContactSection />
+      <HomeContactSection headingLevel="h1" title="Contact and Book Your Valparai Trip" />
 
       {/* Map Section */}
       <section className="section-padding border-b bg-background">
@@ -13,9 +21,11 @@ export default function ContactPage() {
             <p className="mb-4 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary dark:bg-primary/20 dark:text-primary">
               Location
             </p>
-            <h2 className="text-3xl font-bold text-foreground">Visit Our Office</h2>
+            <h2 className="text-3xl font-bold text-foreground">Pollachi Pickup Point</h2>
             <p className="mt-2 text-muted-foreground">
-              We are based in Pollachi. Drop by or find us on the map below.
+              Tours start with pickup in Pollachi, guided by our local
+              Valparai team. Message us on WhatsApp and we will confirm the
+              exact pickup point and time for your trip.
             </p>
           </div>
           <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-border/60 shadow-sm transition-all duration-300 hover:shadow-md">
@@ -34,9 +44,9 @@ export default function ContactPage() {
                 <MapPin className="h-7 w-7" />
               </div>
               <div className="space-y-1">
-                <p className="text-lg font-bold text-foreground">Pollachi Base Office</p>
+                <p className="text-lg font-bold text-foreground">Pollachi, Tamil Nadu</p>
                 <p className="text-sm font-medium text-muted-foreground sm:text-base">
-                  Pollachi, Coimbatore District, Tamil Nadu, India
+                  Pickup point for Valparai tours · exact spot confirmed on WhatsApp
                 </p>
               </div>
             </div>
