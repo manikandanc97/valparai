@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { brand } from "@/lib/site-content";
 
-export const SITE_URL = "https://valparaiwandertours.com";
+export const SITE_URL = "https://valparaiwanderertours.com";
 export const SITE_NAME = "Valparai Wanderer Tours";
 
 // Existing hero photo, served as a 1200x630 social-share crop via Cloudinary.
