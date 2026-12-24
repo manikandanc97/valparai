@@ -6,6 +6,14 @@ import { GalleryMedia } from "@/lib/cloudinary";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 
+// Cloudinary can serve a still frame of a video as its poster image.
+function videoPoster(url: string): string | undefined {
+  if (!url.includes("/video/upload/")) return undefined;
+  return url
+    .replace("/video/upload/", "/video/upload/so_0,f_jpg/")
+    .replace(/\.(mov|mp4|webm)$/i, ".jpg");
+}
+
 interface GalleryGridProps {
   initialMedia: GalleryMedia[];
 }
@@ -31,11 +39,12 @@ export default function GalleryGrid({ initialMedia }: GalleryGridProps) {
             {item.type === "video" ? (
               <video
                 src={item.url}
-                autoPlay
-                loop
-                muted
+                controls
+                preload="metadata"
                 playsInline
-                className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                poster={videoPoster(item.url)}
+                aria-label={item.alt}
+                className="h-auto w-full object-cover"
               />
             ) : (
               <Image
@@ -43,11 +52,12 @@ export default function GalleryGrid({ initialMedia }: GalleryGridProps) {
                 alt={item.alt}
                 width={1200}
                 height={900}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 priority={i < 4}
               />
             )}
-            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <div className="absolute bottom-4 left-4 right-4">
                 <p className="text-xs font-bold text-white/90 uppercase tracking-widest">{item.alt}</p>
               </div>

@@ -121,7 +121,7 @@ const ItineraryModal = ({ pkg, isOpen, onClose, onBook }: ItineraryModalProps) =
             <Info className="h-4 w-4" /> Confirm via WhatsApp
           </div>
           <Button
-            onClick={() => onBook(pkg.title)}
+            onClick={() => onBook(pkg.id)}
             className="h-11 w-full rounded-md px-7 text-base sm:w-auto"
           >
             Book This Tour

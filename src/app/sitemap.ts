@@ -1,44 +1,31 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { BLOG_POSTS } from "@/lib/blog-data";
+import { packageSlugById, SITE_URL } from "@/lib/seo";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://valparaiwandertours.com'
-  
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/packages`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/gallery`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-  ]
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/packages`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/gallery`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/blogs`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.7 },
+  ];
+
+  const packagePages: MetadataRoute.Sitemap = Object.values(
+    packageSlugById,
+  ).map((slug) => ({
+    url: `${SITE_URL}/packages/${slug}`,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${SITE_URL}/blogs/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...packagePages, ...blogPages];
 }

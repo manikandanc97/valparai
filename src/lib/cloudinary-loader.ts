@@ -7,10 +7,12 @@ export default function cloudinaryLoader({
   width: number;
   quality?: number;
 }) {
+  // f_auto lets Cloudinary serve HEIC originals as WebP/JPG; c_limit with a
+  // capped width stops card/gallery images being requested at 3840px.
   const params = [
     "f_auto",
     "c_limit",
-    `w_${width}`,
+    `w_${Math.min(width, 1600)}`,
     `q_${quality || 75}`,
   ].join(",");
   

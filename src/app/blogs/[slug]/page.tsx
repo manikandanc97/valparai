@@ -7,11 +7,27 @@ import { Button } from "@/components/ui/button";
 import PillBadge from "@/components/shared/pill-badge";
 import { Card, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+import JsonLd from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{
     slug: string;
   }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  if (!post) return {};
+  return pageMetadata({
+    title: `${post.title} | Valparai Wanderer Tours`,
+    description: post.excerpt,
+    path: `/blogs/${post.slug}`,
+    image: post.image,
+    type: "article",
+  });
 }
 
 export function generateStaticParams() {
@@ -33,8 +49,28 @@ export default async function BlogPostPage({ params }: PageProps) {
     .concat(BLOG_POSTS.filter(p => p.id !== post.id && p.category !== post.category))
     .slice(0, 3);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image,
+    datePublished: new Date(post.date).toISOString(),
+    author: { "@type": "Organization", name: post.author },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: `${SITE_URL}/blogs/${post.slug}`,
+  };
+
   return (
     <main className="min-h-screen bg-background pb-24">
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Valparai Travel Guide", path: "/blogs" },
+          { name: post.title, path: `/blogs/${post.slug}` },
+        ])}
+      />
       {/* Hero Section */}
       <div className="relative h-[60vh] min-h-[500px] w-full lg:h-[70vh]">
         <Image
@@ -178,11 +214,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Discover the untouched beauty of Valparai. We offer curated travel packages that include sightseeing, stays, and more.
               </p>
               <div className="space-y-3 relative z-10">
-                <Link href="/packages" className="block">
+                <Link href="/packages/2-days-valparai-tour-package" className="block">
                   <Button className="w-full h-12 rounded-xl font-semibold shadow-md group-hover:shadow-lg transition-all">
                     <Compass className="mr-2 h-4 w-4" />
-                    Explore Packages
+                    2 Days Valparai Package
                   </Button>
+                </Link>
+                <Link href="/packages/3-days-valparai-athirapalli-tour-package" className="block">
+                  <Button variant="outline" className="w-full h-12 rounded-xl font-semibold border-primary/20 hover:bg-primary/5">
+                    3 Days Valparai &amp; Athirapalli Package
+                  </Button>
+                </Link>
+                <Link href="/packages" className="block text-center text-sm font-semibold text-primary hover:underline">
+                  View all Valparai tour packages
                 </Link>
                 <Link href="/contact" className="block">
                   <Button variant="outline" className="w-full h-12 rounded-xl font-semibold border-primary/20 hover:bg-primary/5">

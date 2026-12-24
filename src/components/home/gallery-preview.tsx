@@ -78,6 +78,7 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                         autoPlay
                         loop
                         muted
+                        aria-label={item.alt}
                         playsInline
                         className="h-full w-full object-cover scale-110"
                       />
@@ -99,6 +100,7 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                     autoPlay
                     loop
                     muted
+                    aria-label={item.alt}
                     playsInline
                     className="h-full w-full object-cover"
                     preload="none"

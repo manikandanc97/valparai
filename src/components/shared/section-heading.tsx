@@ -11,6 +11,7 @@ interface SectionHeadingProps {
   description?: string;
   center?: boolean;
   inverted?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
 const getBadgeColor = (text: string): BadgeColor => {
@@ -29,6 +30,7 @@ export default function SectionHeading({
   description,
   center = true,
   inverted = false,
+  headingLevel = "h2",
 }: SectionHeadingProps) {
   const color = eyebrow ? getBadgeColor(eyebrow) : "cyan";
 
@@ -48,7 +50,8 @@ export default function SectionHeading({
         </motion.div>
       ) : null}
       
-      <RevealText 
+      <RevealText
+        as={headingLevel}
         text={title}
         className={`text-3xl font-semibold tracking-tight sm:text-4xl ${center ? "justify-center" : ""} ${inverted ? "text-white" : "text-foreground"}`}
       />

@@ -63,15 +63,27 @@ export async function getGalleryMedia(): Promise<GalleryMedia[]> {
 
     const optimizeUrl = (url: string) => url;
 
-    const toAlt = (publicId: string) =>
-      publicId
+    const toAlt = (publicId: string) => {
+      const cleaned = publicId
         .replace(/^valparai\/gallery\//, "") // strip gallery prefix
         .replace(/^valparai\//, "") // strip folder prefix if present
         .replace(/\.[A-Z]+$/i, "") // strip file extension like .JPG
         .replace(/_[a-z0-9]{6}$/i, "") // strip Cloudinary random suffix
         .replace(/[-_]/g, " ") // convert dashes/underscores to spaces
-        .replace(/^[A-F0-9]{8}-.*$/i, "Valparai Gallery") // UUID-style names get a clean label
-        .trim() || "Valparai Gallery";
+        .trim();
+      // Camera filenames (IMG 1114), UUIDs and empty labels get a
+      // descriptive fallback instead of a meaningless alt/caption.
+      if (
+        !cleaned ||
+        /^img \d+$/i.test(cleaned) ||
+        /whatsapp|screenshot|^dsc ?\d/i.test(cleaned) ||
+        /^[a-f0-9]{8} /i.test(cleaned) ||
+        /^\d+$/.test(cleaned)
+      ) {
+        return "Valparai tea estates and misty hills";
+      }
+      return cleaned;
+    };
 
     const images: GalleryMedia[] = (imageRes.resources || [])
       .map((r: { secure_url: string; public_id: string }) => ({
