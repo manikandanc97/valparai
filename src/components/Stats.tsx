@@ -13,7 +13,7 @@ import { fadeInUp, staggerContainer } from "@/lib/animations";
 // No rating or guest count is shown without reviews/data to back it up.
 const stats = [
   {
-    label: "Instagram community @valparai_wanderer1",
+    label: "Instagram community",
     display: "232K+",
     icon: Camera,
     color: "text-rose-500 dark:text-rose-400",
@@ -38,7 +38,7 @@ const stats = [
   },
   {
     label: "WhatsApp support, every day",
-    display: "8 AM–8 PM",
+    display: "6AM–10PM",
     icon: Clock3,
     color: "text-blue-500 dark:text-blue-400",
     bgColor: "bg-blue-100/50 dark:bg-blue-500/10",
@@ -74,15 +74,15 @@ const Stats = () => {
               <Card 
                 className={`group h-full overflow-hidden rounded-2xl border-border/60 bg-background/85 py-0 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${stat.borderColor}`}
               >
-                <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 sm:h-14 sm:w-14 ${stat.bgColor} ${stat.color}`}>
+                <CardContent className="flex items-start gap-3 p-4 sm:items-center sm:gap-4 sm:p-6">
+                  <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 sm:h-14 sm:w-14 ${stat.bgColor} ${stat.color}`}>
                     <stat.icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
                   </div>
-                  <div className="space-y-0.5">
-                    <div className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="whitespace-nowrap text-lg font-bold tracking-tight text-foreground sm:text-2xl">
 {stat.display}
                     </div>
-                    <p className="text-[10px] font-medium text-muted-foreground sm:text-sm">{stat.label}</p>
+                    <p className="text-xs font-medium leading-snug text-muted-foreground sm:text-sm">{stat.label}</p>
                   </div>
                 </CardContent>
               </Card>

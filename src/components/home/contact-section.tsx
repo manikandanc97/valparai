@@ -131,7 +131,7 @@ const infoCards = [
   },
   {
     title: "WhatsApp Support",
-    value: "8 AM – 8 PM, every day",
+    value: "6 AM – 10 PM, every day",
     icon: Clock,
     color:
       "text-rose-600 bg-rose-100/80 dark:bg-rose-500/10 dark:text-rose-400",

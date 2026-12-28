@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact Valparai Wanderer Tours | Book on WhatsApp",
   description:
-    "Plan your Valparai trip with a local expert. Call or WhatsApp +91 79041 99605, email valparaiwanderer@gmail.com. WhatsApp support 8 AM–8 PM, Pollachi pickup.",
+    "Plan your Valparai trip with a local expert. Call or WhatsApp +91 79041 99605, email valparaiwanderer@gmail.com. WhatsApp support 6 AM–10 PM, Pollachi pickup.",
   path: "/contact",
 });
 
