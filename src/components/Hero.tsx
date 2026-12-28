@@ -67,7 +67,7 @@ const Hero = ({ images = [] }: HeroProps) => {
                   loading={currentIdx === 0 ? "eager" : "lazy"}
                   className="object-cover object-center"
                   sizes="100vw"
-                  quality={75}
+                  quality={65}
                 />
               )}
             </ParallaxImage>

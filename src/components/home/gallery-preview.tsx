@@ -74,7 +74,9 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                   <ParallaxImage className="h-full w-full" offset={30}>
                     {item.type === "video" ? (
                       <video
-                        src={item.url}
+                        src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_720,q_auto/")}
+                        poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_720,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
+                        preload="none"
                         autoPlay
                         loop
                         muted
@@ -96,7 +98,8 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                   </ParallaxImage>
                 ) : item.type === "video" ? (
                   <video
-                    src={item.url}
+                    src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_720,q_auto/")}
+                    poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_720,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
                     autoPlay
                     loop
                     muted
