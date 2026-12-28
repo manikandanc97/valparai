@@ -48,8 +48,8 @@ export default async function Home() {
       </Suspense>
       <Hero images={heroImages} />
       <Stats />
-      <GoogleReviewsSection />
       <PackagesSectionClient packages={packages} />
+      <GoogleReviewsSection />
       <ExperienceSection />
       <section id="why-us" className="relative section-padding container-wide">
         <FeaturesSection />

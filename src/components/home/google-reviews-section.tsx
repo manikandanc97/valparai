@@ -5,13 +5,12 @@ import { ArrowRight, Star } from "lucide-react";
  * Google Business Profile on 28 Dec 2026 (4.9 stars, 14 reviews).
  * Update this list as new reviews come in; link goes to the live profile.
  */
-const featured = {
-  name: "MadhanRaj Dharanikumar",
-  stars: 5,
-  text: "We had an amazing 3-day trip with Valparai Wanderers! We were a family group of 7 adults and 2 kids, and everything was perfectly arranged from Pollachi pick-up to drop-off. A special thanks to our driver, Latheef, for his great support — he acted like a local guide, suggested the best places and helped throughout. Strongly recommend the team for a hassle-free, memorable Valparai trip!",
-};
-
 const reviews = [
+  {
+    name: "MadhanRaj Dharanikumar",
+    stars: 5,
+    text: "We had an amazing 3-day trip with Valparai Wanderers! Family group of 7 adults and 2 kids, everything perfectly arranged from Pollachi pick-up to drop-off. Special thanks to driver Latheef — he acted like a local guide. Strongly recommend for a hassle-free, memorable Valparai trip!",
+  },
   {
     name: "Sivadharini Guhan",
     stars: 5,
@@ -74,26 +73,11 @@ export default function GoogleReviewsSection() {
         </p>
       </div>
 
-      <figure className="mx-auto mt-10 max-w-3xl rounded-3xl border border-[#D4AF37]/50 bg-gradient-to-br from-[#1A3021] to-[#0f1f15] p-8 text-center text-white shadow-sm sm:p-10">
-        <div className="flex justify-center gap-1" aria-label="5 out of 5 stars">
-          {Array.from({ length: featured.stars }).map((_, i) => (
-            <Star key={i} className="h-6 w-6 fill-[#D4AF37] text-[#D4AF37]" />
-          ))}
-        </div>
-        <blockquote className="mt-4 text-xl leading-relaxed sm:text-2xl">
-          “{featured.text}”
-        </blockquote>
-        <figcaption className="mt-5 text-base font-bold">
-          {featured.name}
-          <span className="block text-sm font-normal text-white/70">Google review · 3-day family trip</span>
-        </figcaption>
-      </figure>
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {reviews.map((review) => (
           <figure
             key={review.name}
-            className="flex flex-col gap-3 rounded-3xl border border-border/60 bg-card p-6 shadow-sm"
+            className="flex h-full flex-col gap-3 rounded-3xl border border-border/60 bg-card p-6 shadow-sm"
           >
             <div className="flex gap-0.5" aria-label={`${review.stars} out of 5 stars`}>
               {Array.from({ length: review.stars }).map((_, i) => (
