@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import ScrollHandler from "@/components/shared/scroll-handler";
 import SeoFaqSection from "@/components/home/seo-faq-section";
 import SocialProofSection from "@/components/home/social-proof-section";
+import GoogleReviewsSection from "@/components/home/google-reviews-section";
 import { pageMetadata } from "@/lib/seo";
 import FeaturesSection from "@/components/shared/features-section";
 const Stats = dynamic(() => import("@/components/Stats"), {
@@ -54,6 +55,7 @@ export default async function Home() {
       </section>
       <GalleryPreview media={galleryMedia} />
       <SocialProofSection />
+      <GoogleReviewsSection />
       <SeoFaqSection />
       <HomeContactSection />
       <CTASection />
