@@ -5,7 +5,23 @@ import { ArrowRight, Star } from "lucide-react";
  * Google Business Profile on 28 Dec 2026 (4.9 stars, 14 reviews).
  * Update this list as new reviews come in; link goes to the live profile.
  */
+const featured = {
+  name: "MadhanRaj Dharanikumar",
+  stars: 5,
+  text: "We had an amazing 3-day trip with Valparai Wanderers! We were a family group of 7 adults and 2 kids, and everything was perfectly arranged from Pollachi pick-up to drop-off. A special thanks to our driver, Latheef, for his great support — he acted like a local guide, suggested the best places and helped throughout. Strongly recommend the team for a hassle-free, memorable Valparai trip!",
+};
+
 const reviews = [
+  {
+    name: "Sivadharini Guhan",
+    stars: 5,
+    text: "Thank you for arranging such a safe, comfortable, and wonderful trip with Valparai Wanderers. The time management was excellent, and driver Anna explained everything very clearly and patiently. We enjoyed trip a lot and had a memorable experience.",
+  },
+  {
+    name: "Grace S",
+    stars: 5,
+    text: "We had a wonderful and unforgettable tour experience! Everything was perfectly organised, and our stay was very comfortable and pleasant. Thanks to our driver for his friendly, safe driving, and excellent cooperation throughout the journey. Highly recommended!",
+  },
   {
     name: "Rogini J P",
     stars: 5,
@@ -58,7 +74,22 @@ export default function GoogleReviewsSection() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <figure className="mx-auto mt-10 max-w-3xl rounded-3xl border border-[#D4AF37]/50 bg-gradient-to-br from-[#1A3021] to-[#0f1f15] p-8 text-center text-white shadow-sm sm:p-10">
+        <div className="flex justify-center gap-1" aria-label="5 out of 5 stars">
+          {Array.from({ length: featured.stars }).map((_, i) => (
+            <Star key={i} className="h-6 w-6 fill-[#D4AF37] text-[#D4AF37]" />
+          ))}
+        </div>
+        <blockquote className="mt-4 text-xl leading-relaxed sm:text-2xl">
+          “{featured.text}”
+        </blockquote>
+        <figcaption className="mt-5 text-base font-bold">
+          {featured.name}
+          <span className="block text-sm font-normal text-white/70">Google review · 3-day family trip</span>
+        </figcaption>
+      </figure>
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {reviews.map((review) => (
           <figure
             key={review.name}
@@ -66,10 +97,10 @@ export default function GoogleReviewsSection() {
           >
             <div className="flex gap-0.5" aria-label={`${review.stars} out of 5 stars`}>
               {Array.from({ length: review.stars }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]" />
+                <Star key={i} className="h-5 w-5 fill-[#D4AF37] text-[#D4AF37]" />
               ))}
             </div>
-            <blockquote className="flex-1 text-sm leading-relaxed text-foreground/85">
+            <blockquote className="flex-1 text-base leading-relaxed text-foreground/90 sm:text-lg">
               “{review.text}”
             </blockquote>
             <figcaption className="text-sm font-bold">
@@ -89,7 +120,7 @@ export default function GoogleReviewsSection() {
           rel="noreferrer"
           className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#1A3021] px-6 text-sm font-bold text-white transition-all hover:brightness-125"
         >
-          <Star className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]" />
+          <Star className="h-5 w-5 fill-[#D4AF37] text-[#D4AF37]" />
           Review us on Google
           <ArrowRight className="h-4 w-4" />
         </a>
