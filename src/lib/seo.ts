@@ -73,7 +73,7 @@ export const travelAgencyJsonLd = {
     addressCountry: "IN",
   },
   areaServed: ["Valparai", "Pollachi", "Coimbatore", "Athirapalli"],
-  openingHours: "Mo-Su 08:00-20:00",
+  openingHours: "Mo-Su 06:00-22:00",
   sameAs,
 };
 

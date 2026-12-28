@@ -38,7 +38,7 @@ const stats = [
   },
   {
     label: "WhatsApp support, every day",
-    display: "8AM–8PM",
+    display: "6AM–10PM",
     icon: Clock3,
     color: "text-blue-500 dark:text-blue-400",
     bgColor: "bg-blue-100/50 dark:bg-blue-500/10",
