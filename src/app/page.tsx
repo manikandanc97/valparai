@@ -48,6 +48,7 @@ export default async function Home() {
       </Suspense>
       <Hero images={heroImages} />
       <Stats />
+      <GoogleReviewsSection />
       <PackagesSectionClient packages={packages} />
       <ExperienceSection />
       <section id="why-us" className="relative section-padding container-wide">
@@ -55,7 +56,6 @@ export default async function Home() {
       </section>
       <GalleryPreview media={galleryMedia} />
       <SocialProofSection />
-      <GoogleReviewsSection />
       <SeoFaqSection />
       <HomeContactSection />
       <CTASection />
