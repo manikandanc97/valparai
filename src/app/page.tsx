@@ -49,13 +49,13 @@ export default async function Home() {
       <Hero images={heroImages} />
       <Stats />
       <PackagesSectionClient packages={packages} />
+      <GoogleReviewsSection />
       <ExperienceSection />
       <section id="why-us" className="relative section-padding container-wide">
         <FeaturesSection />
       </section>
       <GalleryPreview media={galleryMedia} />
       <SocialProofSection />
-      <GoogleReviewsSection />
       <SeoFaqSection />
       <HomeContactSection />
       <CTASection />
