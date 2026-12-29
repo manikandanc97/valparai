@@ -169,7 +169,9 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
           {inclusions.length > 0 && (
             <p className="mt-4 text-xs leading-5 text-muted-foreground">
               <span className="font-semibold text-foreground">Includes:</span>{" "}
-              {inclusions.join(", ")}. Food, entry tickets and checkpost
+              {inclusions.join(", ")}. Optional add-ons: Food
+              ₹400/person/day (1 breakfast + 1 dinner), Entry tickets
+              ₹350/person (all tourist places). Checkpost
               charges are extra unless confirmed otherwise on WhatsApp.
             </p>
           )}

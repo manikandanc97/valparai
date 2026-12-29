@@ -37,6 +37,8 @@ import {
   package2DayAthirapalliPricing,
   package1DayPricing,
   package4DayPricing,
+  packageAddOns,
+  packageDays,
 } from "@/lib/tour-data";
 import {
   getBookedPackageServerSnapshot,
@@ -81,6 +83,8 @@ const steps = [
 
 const BookingForm = () => {
   const [errors, setErrors] = useState<Errors>({});
+  const [addFood, setAddFood] = useState(false);
+  const [addTickets, setAddTickets] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -115,7 +119,7 @@ const BookingForm = () => {
   // Price lookup. Per-person price depends on total group size, but child
   // pricing is not published, so the estimate covers adults only and says
   // children are confirmed on WhatsApp instead of charging them full price.
-  const { pricePerPerson, adultsCount, kidsCount, totalPeople, estimate, selectedPkg } =
+  const { pricePerPerson, adultsCount, kidsCount, totalPeople, estimate, foodTotal, ticketsTotal, tourDays, selectedPkg } =
     useMemo(() => {
       const pkg = tourPackages.find((p) => p.title === effectivePackage);
       const adults = Math.max(parseInt(formData.adults) || 0, 0);
@@ -150,15 +154,26 @@ const BookingForm = () => {
         perPerson = parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 0;
       }
 
+      const days = pkg ? packageDays(pkg.duration) : 1;
+      const foodTotal = addFood
+        ? packageAddOns.foodPerPersonPerDay * days * adults
+        : 0;
+      const ticketsTotal = addTickets
+        ? packageAddOns.entryTicketsPerPerson * adults
+        : 0;
+
       return {
         pricePerPerson: perPerson,
         adultsCount: adults,
         kidsCount: kids,
         totalPeople: total,
-        estimate: perPerson * adults,
+        estimate: perPerson * adults + foodTotal + ticketsTotal,
+        foodTotal,
+        ticketsTotal,
+        tourDays: days,
         selectedPkg: pkg,
       };
-    }, [effectivePackage, formData.adults, formData.kids]);
+    }, [effectivePackage, formData.adults, formData.kids, addFood, addTickets]);
 
   const validate = (): boolean => {
     const next: Errors = {};
@@ -204,6 +219,12 @@ const BookingForm = () => {
         `*Adults:* ${adultsCount}`,
         `*Kids:* ${kidsCount}`,
         `*Date:* ${dateStr}`,
+        ...(addFood
+          ? [`*Add-on Food:* Yes — ₹400/person/day × ${tourDays} day${tourDays === 1 ? "" : "s"} (1 breakfast + 1 dinner) = ₹${foodTotal.toLocaleString("en-IN")}`]
+          : []),
+        ...(addTickets
+          ? [`*Add-on Entry Tickets:* Yes — ₹350/person (all tourist places) = ₹${ticketsTotal.toLocaleString("en-IN")}`]
+          : []),
         ...estimateLines,
         `*Message:* ${formData.message.trim() || "None"}`,
       ].join("\n"),
@@ -417,6 +438,45 @@ const BookingForm = () => {
             </div>
           </div>
 
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium text-muted-foreground">
+              Optional add-ons
+            </legend>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
+              <input
+                type="checkbox"
+                checked={addFood}
+                onChange={(e) => setAddFood(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-emerald-700"
+              />
+              <span className="text-sm">
+                <span className="font-semibold text-foreground">
+                  Add Food — ₹400/person/day
+                </span>
+                <span className="block text-xs leading-5 text-muted-foreground">
+                  1 breakfast + 1 dinner included each day
+                  {selectedPkg ? ` (${tourDays} day${tourDays === 1 ? "" : "s"})` : ""}
+                </span>
+              </span>
+            </label>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
+              <input
+                type="checkbox"
+                checked={addTickets}
+                onChange={(e) => setAddTickets(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-emerald-700"
+              />
+              <span className="text-sm">
+                <span className="font-semibold text-foreground">
+                  Add Entry Tickets — ₹350/person
+                </span>
+                <span className="block text-xs leading-5 text-muted-foreground">
+                  Entry tickets for all tourist places included
+                </span>
+              </span>
+            </label>
+          </fieldset>
+
           {selectedPkg && pricePerPerson > 0 && adultsCount > 0 && (
             <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/5 p-4">
               <div className="flex items-center justify-between gap-4">
@@ -442,8 +502,8 @@ const BookingForm = () => {
                 </div>
               </div>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                Estimate only — food, entry tickets and forest checkpost
-                charges are extra. Final price
+                Estimate only — add-ons you ticked are included above;
+                forest checkpost charges are extra. Final price
                 {kidsCount > 0 ? ", including children's pricing," : ""} is
                 confirmed on WhatsApp before booking.
               </p>
