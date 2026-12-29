@@ -74,7 +74,7 @@ export const navItems: NavItem[] = [
 // pickup from the published packages; hours as stated on the contact page.
 export const stats: StatItem[] = [
   { label: "Instagram community @valparai_wanderer1", value: "232K+" },
-  { label: "Packages from, per person", value: "₹1,500" },
+  { label: "Packages from, per person", value: "₹600" },
   { label: "Pickup point", value: "Pollachi" },
   { label: "WhatsApp support", value: "6 AM–10 PM" },
 ];

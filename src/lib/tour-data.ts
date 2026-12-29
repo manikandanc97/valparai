@@ -65,6 +65,28 @@ export const package2DayAthirapalliPricing: Record<number, number> = {
   20: 1700,
 };
 
+export const package1DayPricing: Record<number, number> = {
+  2: 2000,
+  3: 1500,
+  4: 1250,
+  5: 1200,
+  6: 1000,
+  7: 900,
+  8: 800,
+  9: 850,
+  10: 750,
+  11: 700,
+  12: 650,
+  13: 600,
+  14: 600,
+  15: 600,
+  16: 600,
+  17: 600,
+  18: 600,
+  19: 600,
+  20: 600,
+};
+
 /** Look up price per person for a given count, falling back to the last key */
 export function getPricePerPersonExact(
   map: Record<number, number>,
@@ -265,7 +287,7 @@ export const tourPackages: TourPackage[] = [
     title: "1 Day Valparai Explorer",
     subtitle: "Quick Sightseeing Tour",
     duration: "1 Day",
-    priceText: "₹1,500/person",
+    priceText: "₹1,250/person",
     image: "",
     inclusions: [
       "1 Day Full Sightseeing",

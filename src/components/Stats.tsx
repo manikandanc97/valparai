@@ -22,7 +22,7 @@ const stats = [
   },
   {
     label: "Packages from, per person",
-    display: "₹1,500",
+    display: "₹600",
     icon: Tag,
     color: "text-amber-500 dark:text-amber-400",
     bgColor: "bg-amber-100/50 dark:bg-amber-500/10",

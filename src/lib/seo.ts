@@ -65,7 +65,7 @@ export const travelAgencyJsonLd = {
   image: DEFAULT_OG_IMAGE,
   telephone: brand.phone,
   email: brand.email,
-  priceRange: "₹1,500–₹7,000",
+  priceRange: "₹600–₹7,000",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Pollachi",

@@ -36,7 +36,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Valparai Tour Packages from ₹1,500 | Valparai Wanderer Tours",
+    default: "Valparai Tour Packages from ₹600 | Valparai Wanderer Tours",
     template: "%s | Valparai Wanderer Tours",
   },
   description:
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Valparai Tour Packages from ₹1,500 | Valparai Wanderer Tours",
+    title: "Valparai Tour Packages from ₹600 | Valparai Wanderer Tours",
     description:
       "1, 2 and 3 day Valparai tour packages with local guides, private vehicle and Athirapalli options.",
     url: SITE_URL,
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Valparai Tour Packages from ₹1,500 | Valparai Wanderer Tours",
+    title: "Valparai Tour Packages from ₹600 | Valparai Wanderer Tours",
     description:
       "1, 2 and 3 day Valparai tour packages with local guides, private vehicle and Athirapalli options.",
     images: [DEFAULT_OG_IMAGE],

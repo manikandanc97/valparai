@@ -2,7 +2,7 @@ import { ArrowRight, Star } from "lucide-react";
 
 /**
  * Real Google reviews for Valparai Wanderer Tours, read from the verified
- * Google Business Profile on 28 Dec 2026 (4.9 stars, 14 reviews).
+ * Google Business Profile on 28 Dec 2026 (5.0 stars, 18 reviews, updated 29 Dec 2026).
  * Update this list as new reviews come in; link goes to the live profile.
  */
 const reviews = [
@@ -27,29 +27,14 @@ const reviews = [
     text: "Excellent and affordable package. Friendly driver. Pleasant stay arrangements. Wonderful trip",
   },
   {
-    name: "Sam Sathish",
-    stars: 5,
-    text: "Best package and reasonable price and good service over all 💯",
-  },
-  {
-    name: "Christina Jameela",
-    stars: 5,
-    text: "Overall good experience and good budget. Best and trustable page with good custom service ❤️❤️❤️",
-  },
-  {
     name: "Appadurai M",
     stars: 5,
     text: "It was an excellent arrangement made by Valparai Wanderers team. The hotel stay was good, food was tasty and hygienic. A special mention to the driver Dinesh, he was very patient and friendly. Overall it's a wonderful tour experience. Thank you team",
   },
   {
-    name: "Saran Rajaram",
+    name: "Krishna jesy",
     stars: 5,
-    text: "Nice arrangements everything good",
-  },
-  {
-    name: "Namith Stalin",
-    stars: 5,
-    text: "Super experience",
+    text: "We had an awesome experience. The cab drivers are really very friendly. Overall had good experience with Valparai Wanderer. Food, sightseeing, cab facilities everything very good.",
   },
 ];
 
@@ -61,14 +46,14 @@ export default function GoogleReviewsSection() {
           Google Reviews
         </p>
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Rated 4.9 on Google by our travellers
+          Rated 5.0 on Google by our travellers
         </h2>
-        <p className="flex items-center justify-center gap-1" aria-label="4.9 out of 5 stars">
+        <p className="flex items-center justify-center gap-1" aria-label="5.0 out of 5 stars">
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} className="h-5 w-5 fill-[#D4AF37] text-[#D4AF37]" />
           ))}
           <span className="ml-2 text-sm text-muted-foreground">
-            4.9 · 14 Google reviews
+            5.0 · 18 Google reviews
           </span>
         </p>
       </div>
