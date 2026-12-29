@@ -26,6 +26,7 @@ import {
   budgetPricing,
   package3DayPricing,
   package2DayAthirapalliPricing,
+  package1DayPricing,
   type TourPackage,
 } from "@/lib/tour-data";
 import { cn } from "@/lib/utils";
@@ -52,7 +53,8 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
   const isBudgetPkg = pkg.id === "package-2day-budget";
   const is3DayPkg = pkg.id === "package-3day";
   const is2DayAthirapalliPkg = pkg.id === "package-2day-athirapalli";
-  const isDynamicPricing = isBudgetPkg || is3DayPkg || is2DayAthirapalliPkg;
+  const is1DayPkg = pkg.id === "package-1day";
+  const isDynamicPricing = isBudgetPkg || is3DayPkg || is2DayAthirapalliPkg || is1DayPkg;
 
   const pricingMap = isBudgetPkg
     ? budgetPricing
@@ -60,7 +62,9 @@ const PackageCard = ({ pkg, onViewPlan, onBook }: PackageCardProps) => {
       ? package3DayPricing
       : is2DayAthirapalliPkg
         ? package2DayAthirapalliPricing
-        : null;
+        : is1DayPkg
+          ? package1DayPricing
+          : null;
 
   // Extract base price from priceText (e.g. "₹3,500/person" -> 3500)
   const basePrice = parseInt(pkg.priceText.replace(/[^\d]/g, ""), 10) || 0;

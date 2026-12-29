@@ -26,7 +26,7 @@ const PackagesSectionClient = dynamic(
 );
 
 export const metadata = pageMetadata({
-  title: "Valparai Tour Packages from ₹1,500 | Valparai Wanderer Tours",
+  title: "Valparai Tour Packages from ₹600 | Valparai Wanderer Tours",
   description:
     "Book 1, 2 and 3 day Valparai tour packages with local guides, private vehicle and Pollachi pickup. Athirapalli trips and custom tours available. Call/WhatsApp +91 79041 99605.",
   path: "/",

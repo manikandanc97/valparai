@@ -35,6 +35,7 @@ import {
   budgetPricing,
   package3DayPricing,
   package2DayAthirapalliPricing,
+  package1DayPricing,
 } from "@/lib/tour-data";
 import {
   getBookedPackageServerSnapshot,
@@ -127,7 +128,9 @@ const BookingForm = () => {
             ? package3DayPricing
             : pkg?.id === "package-2day-athirapalli"
               ? package2DayAthirapalliPricing
-              : null;
+              : pkg?.id === "package-1day"
+                ? package1DayPricing
+                : null;
 
       let perPerson = 0;
       if (pkg && pricingMap) {

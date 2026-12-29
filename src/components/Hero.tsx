@@ -108,7 +108,7 @@ const Hero = ({ images = [] }: HeroProps) => {
             variants={fadeInUp}
             className="inline-flex w-fit rounded-full border border-white/25 bg-black/25 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur sm:text-sm"
           >
-            1–3 day private Valparai packages from ₹1,500/person · Pollachi pickup
+            1–3 day private Valparai packages from ₹600/person · Pollachi pickup
           </motion.p>
           <motion.div
             variants={fadeInUp}

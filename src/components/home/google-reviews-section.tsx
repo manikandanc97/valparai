@@ -27,44 +27,14 @@ const reviews = [
     text: "Excellent and affordable package. Friendly driver. Pleasant stay arrangements. Wonderful trip",
   },
   {
-    name: "Sam Sathish",
-    stars: 5,
-    text: "Best package and reasonable price and good service over all 💯",
-  },
-  {
-    name: "Christina Jameela",
-    stars: 5,
-    text: "Overall good experience and good budget. Best and trustable page with good custom service ❤️❤️❤️",
-  },
-  {
     name: "Appadurai M",
     stars: 5,
     text: "It was an excellent arrangement made by Valparai Wanderers team. The hotel stay was good, food was tasty and hygienic. A special mention to the driver Dinesh, he was very patient and friendly. Overall it's a wonderful tour experience. Thank you team",
   },
   {
-    name: "Saran Rajaram",
-    stars: 5,
-    text: "Nice arrangements everything good",
-  },
-  {
-    name: "Namith Stalin",
-    stars: 5,
-    text: "Super experience",
-  },
-  {
     name: "Krishna jesy",
     stars: 5,
     text: "We had an awesome experience. The cab drivers are really very friendly. Overall had good experience with Valparai Wanderer. Food, sightseeing, cab facilities everything very good.",
-  },
-  {
-    name: "VINITHSMARTZ",
-    stars: 5,
-    text: "Worth package. Nice response, good driver, good rooms. Thank you Valparai Wanderer ❤️✨",
-  },
-  {
-    name: "Manikandan Manikandan",
-    stars: 5,
-    text: "Super",
   },
 ];
 
