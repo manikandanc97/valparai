@@ -117,7 +117,7 @@ export const packageSlugById: Record<string, string> = {
   "package-2day-budget": "2-days-valparai-tour-package",
   "package-2day-athirapalli": "2-days-valparai-athirapalli-tour-package",
   "package-1day": "1-day-valparai-sightseeing-tour",
-  "package-custom": "custom-private-valparai-tour",
+  "package-4day": "4-days-parambikulam-athirapalli-valparai-tour",
 };
 
 export function packagePath(packageId: string): string {

@@ -32,6 +32,7 @@ import {
   galleryImages,
   package2DayAthirapalliPricing,
   package1DayPricing,
+  package4DayPricing,
   package3DayPricing,
   tourPackages,
   type TourPackage,
@@ -48,6 +49,8 @@ const pricingMapById: Record<string, Record<number, number>> = {
   "package-3day": package3DayPricing,
   "package-2day-athirapalli": package2DayAthirapalliPricing,
   "package-1day": package1DayPricing,
+  "package-4day": package4DayPricing,
+  package4DayPricing,
 };
 
 /** Price shown on cards: per person for a group of 4 (or the fixed 1-day price). */
@@ -78,10 +81,10 @@ const seoById: Record<string, { title: string; description: string }> = {
     description:
       "One day Valparai sightseeing tour from Pollachi covering Aliyar Dam, Monkey Falls, Loam's View Point, tea estates, Koolangal River and Balaji Temple, from ₹600 per person (group of 13+).",
   },
-  "package-custom": {
-    title: "Custom Private Valparai Tour – Plan Your Own Itinerary",
+  "package-4day": {
+    title: "4 Days Parambikulam, Athirapalli & Valparai Tour – ₹5,500/Person",
     description:
-      "Plan a custom private Valparai tour around your dates, group and budget, with local guidance and a choice of private vehicle. Contact us on WhatsApp for pricing.",
+      "4 days / 3 nights Parambikulam, Athirapalli and Valparai tour package with private vehicle, stay and Pollachi pickup. ₹5,500 per person for a group of 4; price varies by group size.",
   },
 };
 
