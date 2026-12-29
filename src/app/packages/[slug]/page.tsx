@@ -84,7 +84,7 @@ const seoById: Record<string, { title: string; description: string }> = {
   "package-4day": {
     title: "4 Days Parambikulam, Athirapalli & Valparai Tour – ₹5,500/Person",
     description:
-      "Grand 4 days / 3 nights Parambikulam, Athirapalli and Valparai tour package with private vehicle, stay and Pollachi pickup. ₹5,500 per person for a group of 4; price varies by group size.",
+      "4 days / 3 nights Parambikulam, Athirapalli and Valparai tour package with private vehicle, stay and Pollachi pickup. ₹5,500 per person for a group of 4; price varies by group size.",
   },
 };
 

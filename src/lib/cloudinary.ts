@@ -268,6 +268,7 @@ export async function getMergedPackages(): Promise<TourPackage[]> {
   };
 
   packages = packages.map((pkg) => {
+    if (pkg.image) return pkg; // fixed cover photo set in tour-data
     let bestMatch = null;
     let highestScore = 0;
 

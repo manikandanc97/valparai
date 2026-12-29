@@ -340,12 +340,12 @@ export const tourPackages: TourPackage[] = [
   },
   {
     id: "package-4day",
-    title: "Grand 4 Days Parambikulam, Athirapalli & Valparai Expedition",
+    title: "4 Days Parambikulam, Athirapalli & Valparai Expedition",
     subtitle: "Wildlife reserve • Majestic waterfalls • Tea estate hills",
     duration: "4 Days / 3 Nights",
     priceText: "₹5,500/person",
     badge: "New",
-    image: "",
+    image: "/images/parambikulam-cover.jpg",
     inclusions: [
       "4 Days Sightseeing",
       "3 Nights Stay",
