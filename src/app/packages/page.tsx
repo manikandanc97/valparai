@@ -9,7 +9,7 @@ const PackagesTabsClient = dynamic(
 );
 
 export const metadata = pageMetadata({
-  title: "Valparai Tour Packages & Prices – 1, 2 & 3 Day Trips",
+  title: "Valparai Tour Packages & Prices – 1, 2, 3 & 4 Day Trips",
   description:
     "Compare Valparai tour package prices: 1 day from ₹600, 2 days ₹2,500 and 3 days with Athirapalli ₹4,000 per person for a group of 4, with local guide and private vehicle.",
   path: "/packages",
