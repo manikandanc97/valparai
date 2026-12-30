@@ -163,7 +163,7 @@ export const tourPackages: TourPackage[] = [
     priceText: "₹4,000/person",
     badge: "Most Booked",
     featured: true,
-    image: "/images/valparai-sunset.jpg",
+    image: "",
     inclusions: [
       "3 Days Sightseeing",
       "2 Nights Stay",
@@ -226,7 +226,7 @@ export const tourPackages: TourPackage[] = [
     duration: "2 Days / 1 Night",
     priceText: "₹2,500/person",
     badge: "Best Value",
-    image: "/images/valparai-tea-mist.jpg",
+    image: "",
     inclusions: [
       "2 Days Sightseeing",
       "1 Night Stay",
@@ -272,7 +272,7 @@ export const tourPackages: TourPackage[] = [
     subtitle: "Hills + Falls in one unforgettable trip",
     duration: "2 Days / 1 Night",
     priceText: "₹3,000/person",
-    image: "/images/valparai-town.jpg",
+    image: "",
     inclusions: [
       "2 Days Sightseeing",
       "1 Night Stay",
@@ -323,7 +323,7 @@ export const tourPackages: TourPackage[] = [
     subtitle: "Quick Sightseeing Tour",
     duration: "1 Day",
     priceText: "₹1,250/person",
-    image: "/images/valparai-hairpin.jpg",
+    image: "",
     inclusions: [
       "1 Day Full Sightseeing",
       "Private Vehicle",
