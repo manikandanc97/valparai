@@ -85,6 +85,7 @@ const BookingForm = () => {
   const [errors, setErrors] = useState<Errors>({});
   const [addFood, setAddFood] = useState(false);
   const [addTickets, setAddTickets] = useState(false);
+  const [addCoimbatore, setAddCoimbatore] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -119,7 +120,7 @@ const BookingForm = () => {
   // Price lookup. Per-person price depends on total group size, but child
   // pricing is not published, so the estimate covers adults only and says
   // children are confirmed on WhatsApp instead of charging them full price.
-  const { pricePerPerson, adultsCount, kidsCount, totalPeople, estimate, foodTotal, ticketsTotal, tourDays, selectedPkg } =
+  const { pricePerPerson, adultsCount, kidsCount, totalPeople, estimate, foodTotal, ticketsTotal, coimbatoreTotal, tourDays, selectedPkg } =
     useMemo(() => {
       const pkg = tourPackages.find((p) => p.title === effectivePackage);
       const adults = Math.max(parseInt(formData.adults) || 0, 0);
@@ -161,19 +162,23 @@ const BookingForm = () => {
       const ticketsTotal = addTickets
         ? packageAddOns.entryTicketsPerPerson * adults
         : 0;
+      const coimbatoreTotal = addCoimbatore
+        ? packageAddOns.coimbatorePickupDrop
+        : 0;
 
       return {
         pricePerPerson: perPerson,
         adultsCount: adults,
         kidsCount: kids,
         totalPeople: total,
-        estimate: perPerson * adults + foodTotal + ticketsTotal,
+        estimate: perPerson * adults + foodTotal + ticketsTotal + coimbatoreTotal,
         foodTotal,
         ticketsTotal,
+        coimbatoreTotal,
         tourDays: days,
         selectedPkg: pkg,
       };
-    }, [effectivePackage, formData.adults, formData.kids, addFood, addTickets]);
+    }, [effectivePackage, formData.adults, formData.kids, addFood, addTickets, addCoimbatore]);
 
   const validate = (): boolean => {
     const next: Errors = {};
@@ -224,6 +229,9 @@ const BookingForm = () => {
           : []),
         ...(addTickets
           ? [`*Add-on Entry Tickets:* Yes — ₹350/person (all tourist places) = ₹${ticketsTotal.toLocaleString("en-IN")}`]
+          : []),
+        ...(addCoimbatore
+          ? [`*Add-on Coimbatore Pickup & Drop:* Yes — ₹3,000 extra`]
           : []),
         ...estimateLines,
         `*Message:* ${formData.message.trim() || "None"}`,
@@ -472,6 +480,23 @@ const BookingForm = () => {
                 </span>
                 <span className="block text-xs leading-5 text-muted-foreground">
                   Entry tickets for all tourist places included
+                </span>
+              </span>
+            </label>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
+              <input
+                type="checkbox"
+                checked={addCoimbatore}
+                onChange={(e) => setAddCoimbatore(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-emerald-700"
+              />
+              <span className="text-sm">
+                <span className="font-semibold text-foreground">
+                  Coimbatore Pickup &amp; Drop — ₹3,000 extra
+                </span>
+                <span className="block text-xs leading-5 text-muted-foreground">
+                  Instead of Pollachi pickup, we pick up and drop you in
+                  Coimbatore
                 </span>
               </span>
             </label>

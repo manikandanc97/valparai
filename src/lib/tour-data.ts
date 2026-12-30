@@ -113,6 +113,7 @@ export const package4DayPricing: Record<number, number> = {
 export const packageAddOns = {
   foodPerPersonPerDay: 400, // 1 breakfast + 1 dinner
   entryTicketsPerPerson: 350, // all tourist places
+  coimbatorePickupDrop: 3000, // per trip, extra over Pollachi pickup
 };
 
 /** Number of tour days parsed from a duration like "3 Days / 2 Nights". */

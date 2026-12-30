@@ -74,8 +74,8 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                   <ParallaxImage className="h-full w-full" offset={30}>
                     {item.type === "video" ? (
                       <video
-                        src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_720,q_auto/")}
-                        poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_720,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
+                        src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_540,q_auto:eco/")}
+                        poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_540,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
                         preload="none"
                         autoPlay
                         loop
@@ -92,14 +92,14 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                         loading="lazy"
-                        quality={75}
+                        quality={62}
                       />
                     )}
                   </ParallaxImage>
                 ) : item.type === "video" ? (
                   <video
-                    src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_720,q_auto/")}
-                    poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_720,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
+                    src={item.url.replace("/video/upload/", "/video/upload/f_mp4,w_540,q_auto:eco/")}
+                    poster={item.url.replace("/video/upload/", "/video/upload/so_0,w_540,f_jpg/").replace(/\.(mov|mp4)$/i, ".jpg")}
                     autoPlay
                     loop
                     muted
@@ -116,7 +116,7 @@ export default function GalleryPreview({ media }: GalleryPreviewProps) {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                     loading="lazy"
-                    quality={75}
+                    quality={62}
                   />
                 )}
               </motion.div>

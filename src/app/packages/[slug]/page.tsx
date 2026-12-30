@@ -262,6 +262,11 @@ export default async function PackageDetailPage({ params }: PageProps) {
                   🎟️ Entry tickets — ₹{packageAddOns.entryTicketsPerPerson}
                   /person (all tourist places included)
                 </p>
+                <p className="text-muted-foreground">
+                  🚗 Coimbatore pickup &amp; drop — ₹
+                  {packageAddOns.coimbatorePickupDrop.toLocaleString("en-IN")}{" "}
+                  extra
+                </p>
                 <p className="text-xs text-muted-foreground">
                   Tick them in the booking form and the estimate updates
                   automatically.
