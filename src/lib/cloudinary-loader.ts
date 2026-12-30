@@ -12,8 +12,8 @@ export default function cloudinaryLoader({
   const params = [
     "f_auto",
     "c_limit",
-    `w_${Math.min(width, 1200)}`,
-    `q_${quality || 70}`,
+    `w_${Math.min(width, 900)}`,
+    `q_${quality || 60}`,
   ].join(",");
   
   // If it's already a cloudinary URL, replace the default upload part with our params

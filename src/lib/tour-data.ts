@@ -109,6 +109,19 @@ export const package4DayPricing: Record<number, number> = {
   20: 3200,
 };
 
+/** Optional add-ons available with every package. */
+export const packageAddOns = {
+  foodPerPersonPerDay: 400, // 1 breakfast + 1 dinner
+  entryTicketsPerPerson: 350, // all tourist places
+  coimbatorePickupDrop: 3000, // per trip, extra over Pollachi pickup
+};
+
+/** Number of tour days parsed from a duration like "3 Days / 2 Nights". */
+export function packageDays(duration: string): number {
+  const match = duration.match(/(\d+)\s*Day/);
+  return match ? parseInt(match[1], 10) : 1;
+}
+
 /** Look up price per person for a given count, falling back to the last key */
 export function getPricePerPersonExact(
   map: Record<number, number>,

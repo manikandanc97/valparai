@@ -33,6 +33,8 @@ import {
   package2DayAthirapalliPricing,
   package1DayPricing,
   package4DayPricing,
+  packageAddOns,
+  packageDays,
   package3DayPricing,
   tourPackages,
   type TourPackage,
@@ -50,7 +52,6 @@ const pricingMapById: Record<string, Record<number, number>> = {
   "package-2day-athirapalli": package2DayAthirapalliPricing,
   "package-1day": package1DayPricing,
   "package-4day": package4DayPricing,
-  package4DayPricing,
 };
 
 /** Price shown on cards: per person for a group of 4 (or the fixed 1-day price). */
@@ -250,6 +251,27 @@ export default async function PackageDetailPage({ params }: PageProps) {
                   table below.
                 </p>
               )}
+              <div className="mt-4 space-y-1.5 rounded-2xl bg-background/60 p-4 text-sm">
+                <p className="font-bold text-foreground">Optional add-ons</p>
+                <p className="text-muted-foreground">
+                  🍽️ Food — ₹{packageAddOns.foodPerPersonPerDay}/person/day
+                  (1 breakfast + 1 dinner, {packageDays(pkg.duration)} day
+                  {packageDays(pkg.duration) === 1 ? "" : "s"})
+                </p>
+                <p className="text-muted-foreground">
+                  🎟️ Entry tickets — ₹{packageAddOns.entryTicketsPerPerson}
+                  /person (all tourist places included)
+                </p>
+                <p className="text-muted-foreground">
+                  🚗 Coimbatore pickup &amp; drop — ₹
+                  {packageAddOns.coimbatorePickupDrop.toLocaleString("en-IN")}{" "}
+                  extra
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Tick them in the booking form and the estimate updates
+                  automatically.
+                </p>
+              </div>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg" className="h-12 rounded-xl px-6">
                   <a
