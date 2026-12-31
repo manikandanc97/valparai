@@ -8,7 +8,7 @@ import JsonLd from "@/components/seo/json-ld";
 export const metadata = pageMetadata({
   title: "Valparai Tour Package from Coimbatore – Pickup & Drop | Valparai Wanderer Tours",
   description:
-    "Valparai tour packages from Coimbatore with pickup and drop for ₹3,000 extra. 1 to 4 day packages from ₹600/person, private vehicle, stay and local guide. Book on WhatsApp.",
+    "Valparai tour packages from Coimbatore with pickup and drop for ₹3,000 extra. 1 to 4 day packages from ₹1,500/person, private vehicle, stay and local guide. Book on WhatsApp.",
   path: "/valparai-tour-package-from-coimbatore",
 });
 
@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "What is the Valparai package price from Coimbatore?",
     answer:
-      "Packages start from ₹600 per person for the 1-day trip in larger groups. The 2-day package is ₹2,500 per person and the 3-day Valparai and Athirapalli package is ₹4,000 per person for a group of 4, plus ₹3,000 extra for Coimbatore pickup and drop.",
+      "Packages start from ₹1,500 per person for the 1-day trip. The 2-day package is ₹2,500 per person and the 3-day Valparai and Athirapalli package is ₹4,000 per person for a group of 4, plus ₹3,000 extra for Coimbatore pickup and drop.",
   },
   {
     question: "Which places are covered on the way from Coimbatore to Valparai?",
