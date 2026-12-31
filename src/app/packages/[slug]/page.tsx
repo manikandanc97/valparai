@@ -78,9 +78,9 @@ const seoById: Record<string, { title: string; description: string }> = {
       "2 days / 1 night Valparai and Athirapalli waterfall tour package with private vehicle, stay and Pollachi pickup. ₹3,000 per person for a group of 4; price varies by group size.",
   },
   "package-1day": {
-    title: "1 Day Valparai Sightseeing Tour – From ₹600/Person",
+    title: "1 Day Valparai Sightseeing Tour – From ₹1,500/Person",
     description:
-      "One day Valparai sightseeing tour from Pollachi covering Aliyar Dam, Monkey Falls, Loam's View Point, tea estates, Koolangal River and Balaji Temple, from ₹600 per person (group of 13+).",
+      "One day Valparai sightseeing tour from Pollachi covering Aliyar Dam, Monkey Falls, Loam's View Point, tea estates, Koolangal River and Balaji Temple, from ₹1,500 per person.",
   },
   "package-4day": {
     title: "4 Days Parambikulam, Athirapalli & Valparai Tour – ₹5,500/Person",
