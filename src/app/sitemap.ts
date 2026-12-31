@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blogs`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/valparai-tour-package-from-coimbatore`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/valparai-trip`, changeFrequency: "weekly", priority: 0.9 },
   ];
 
   const packagePages: MetadataRoute.Sitemap = Object.values(
