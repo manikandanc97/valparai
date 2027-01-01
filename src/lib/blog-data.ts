@@ -235,7 +235,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 4,
     title: "Valparai Tour Package from Coimbatore: Price, Route & Pickup",
     slug: "valparai-tour-package-from-coimbatore-guide",
-    excerpt: "How to plan a Valparai trip from Coimbatore: pickup and drop for \u20b93,000 extra, package prices from \u20b9600 per person, route via Pollachi and the 40 hairpin bends.",
+    excerpt: "How to plan a Valparai trip from Coimbatore: pickup and drop for \u20b93,000 extra, package prices from \u20b91,500 per person, route via Pollachi and the 40 hairpin bends.",
     content: [
       { type: "paragraph", text: "Most travellers reach Valparai through Pollachi, but if you are starting from Coimbatore, you do not need to arrange separate transport. We offer Coimbatore pickup and drop as an add-on for ₹3,000 extra on our Valparai packages." },
       { type: "heading", text: "The route: Coimbatore to Valparai" },
