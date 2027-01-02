@@ -2,7 +2,7 @@ import { ArrowRight, Star } from "lucide-react";
 
 /**
  * Real Google reviews for Valparai Wanderer Tours, read from the verified
- * Google Business Profile on 28 Dec 2026 (5.0 stars, 22 reviews, updated 29 Dec 2026).
+ * Google Business Profile on 28 Dec 2026 (5.0 stars, 29 reviews, updated 2 Jan 2027).
  * Update this list as new reviews come in; link goes to the live profile.
  */
 const reviews = [
@@ -53,7 +53,7 @@ export default function GoogleReviewsSection() {
             <Star key={i} className="h-5 w-5 fill-[#D4AF37] text-[#D4AF37]" />
           ))}
           <span className="ml-2 text-sm text-muted-foreground">
-            5.0 · 22 Google reviews
+            5.0 · 29 Google reviews
           </span>
         </p>
       </div>
